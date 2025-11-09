@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mariah Acessórios — Em cada detalhe, uma expressão de quem você é.</title>
+  <meta name="description" content="Acessórios finos e elegantes — Mariah Acessórios">
+
+  <style>
+    :root {
+      --bg: #f4ede6; /* bege suave da sua imagem */
+      --accent: #c99fb8;
+      --accent-2: #a67c8a;
+      --muted: #7a6a6f;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #222; line-height: 1.4; overflow-x: hidden; }
+
+    /* MENU SUPERIOR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 12px;
+      z-index: 100;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    nav button:hover { color: var(--accent); }
+
+    /* CABEÇALHO */
+    header {
+      position: relative;
+      background: url('assets/hero.png') center/cover no-repeat;
+      height: 85vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+    header h1 {
+      font-size: 46px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    header p {
+      z-index: 2;
+      font-size: 18px;
+      margin-top: 12px;
+      max-width: 600px;
+    }
+    .hero-buttons {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 2;
+    }
+    .hero-buttons a {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all .25s ease;
+    }
+    .hero-buttons .btn-primary {
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color: white;
+    }
+    .hero-buttons .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+    .hero-buttons a:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    /* LOGO FIXA */
+    .fixed-logo {
+      position: fixed;
+      bottom: 18px;
+      left: 22px;
+      width: 110px;
+      opacity: 0.9;
+      z-index: 99;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    h2 { color: var(--accent-2); margin-bottom: 12px; }
+
+    form { display: grid; gap: 10px; }
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .btn-send {
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 0;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVO */
+    @media(max-width:600px) {
+      header h1 { font-size: 32px; }
+      .hero-buttons { flex-direction: column; }
+      .fixed-logo { width: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGO FIXA -->
+  <img src="assets/logo.png" alt="Mariah Acessórios" class="fixed-logo">
+
+  <!-- MENU -->
+  <nav>
+    <button onclick="scrollToId('regulamento')">Regulamento</button>
+    <button onclick="scrollToId('detalhe')">Seu Detalhe</button>
+    <button onclick="scrollToId('experience')">Mariah Experience</button>
+    <button onclick="scrollToId('ensaio')">Ensaio Mariah</button>
+  </nav>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <h1>Mariah Acessórios</h1>
+    <p>Em cada detalhe, uma expressão de quem você é.</p>
+    <div class="hero-buttons">
+      <a href="#regulamento" class="btn-primary">Regulamento Mariah Experience</a>
+      <a href="#regulamento" class="btn-outline">Regulamento Ensaio Mariah</a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main>
+
+    <section id="regulamento">
+      <h2>Regulamento de Campanha</h2>
+      <p>Confira todas as informações sobre as campanhas Mariah Experience e Ensaio Mariah, com regras, prazos e premiações.</p>
+      <ul>
+        <li><strong>Mariah Experience:</strong> compras acima de R$350 participam automaticamente.</li>
+        <li><strong>Ensaio Mariah:</strong> poste sua foto com a hashtag #MinhaExpressão e preencha o cadastro.</li>
+      </ul>
+    </section>
+
+    <section id="detalhe" style="margin-top:40px;">
+      <h2>Descubra qual o seu detalhe Mariah</h2>
+      <p>Preencha o formulário abaixo e receba descontos exclusivos.</p>
+
+      <form id="form-detalhe" onsubmit="return handleDetalhe(event)">
+        <input type="text" id="d-name" placeholder="Nome completo" required>
+        <input type="email" id="d-email" placeholder="E-mail" required>
+        <input type="tel" id="d-phone" placeholder="Telefone para contato" required>
+        <button class="btn-send" type="submit">Enviar cadastro</button>
+        <div id="detalhe-status" style="margin-top:10px;color:var(--accent-2);font-weight:600;"></div>
+      </form>
+    </section>
+
+    <section id="experience" style="margin-top:50px;">
+      <h2>Cadastro para concorrer à Mariah Experience</h2>
+      <form onsubmit="return sendMail('Mariah Experience', event)">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="tel" placeholder="Telefone celular" required>
+        <input type="email" placeholder="E-mail para contato" required>
+        <input type="date" placeholder="Dia da visita" required>
+        <input type="text" placeholder="Nome da consultora" required>
+        <input type="text" placeholder="Produtos comprados" required>
+        <input type="text" placeholder="Número recebido" required>
+        <button class="btn-send">Enviar cadastro</button>
+      </form>
+    </section>
+
+    <section id="ensaio" style="margin-top:50px;">
+      <h2>Cadastro para participar do Ensaio Mariah</h2>
+      <form onsubmit="return sendMail('Ensaio Mariah', event)">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="email" placeholder="E-mail" required>
+        <input type="tel" placeholder="Telefone celular" required>
+        <input type="url" placeholder="Coloque o link da foto que você postou aqui" required>
+        <button class="btn-send">Enviar participação</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Mariah Acessórios — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const EMAIL = 'mariahacessorios8@gmail.com';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToId(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendMail(section, e) {
+      e.preventDefault();
+      const subject = `Cadastro — ${section}`;
+      const body = `Olá! Este é um novo cadastro da seção ${section}.`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      alert('Seu e-mail abrirá para confirmar o envio do cadastro.');
+      return false;
+    }
+
+    function handleDetalhe(e) {
+      e.preventDefault();
+      document.getElementById('detalhe-status').innerHTML = "✅ Cadastro realizado! Agora descubra qual o seu detalhe Mariah:<br><br><a href='https://pt.quizur.com/quiz/descubra-qual-o-seu-detalhe-mariah-1ravZ' target='_blank' style='text-decoration:none; background:linear-gradient(90deg,#c99fb8,#a67c8a); color:white; padding:10px 16px; border-radius:8px; font-weight:700;'>Ir para o Quiz — Descubra qual o seu detalhe Mariah</a>";
+      return false;
+    }
+  </script>
+</body>
+</html>
